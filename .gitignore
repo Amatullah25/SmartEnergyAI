@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+data/raw/
+data/processed/
+reports/
+ml/models/
+.ipynb_checkpoints/
+.vscode/
