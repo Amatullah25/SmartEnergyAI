@@ -1,11 +1,54 @@
+
+# Python virtual environments
 .venv/
 venv/
+env/
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Raw and processed datasets
 data/raw/
 data/processed/
-reports/
-ml/models/
+
+# Jupyter checkpoints
 .ipynb_checkpoints/
+
+# Node dependencies and builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Editor and operating system files
 .vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Large model artifacts not required by the current API
+ml/models/energy_demand_model.joblib
+ml/models/historical_energy_model.joblib
+ml/models/weather_energy_model.joblib
+
+# Large intermediate report
+reports/energy_anomaly_hourly.csv
+
+# Ignore generated reports except those required by the application
+reports/*
+!reports/expected_energy_predictions.csv
+!reports/detected_anomaly_events.csv
+!reports/building_anomaly_summary.csv
+!reports/weather_energy_merged.csv

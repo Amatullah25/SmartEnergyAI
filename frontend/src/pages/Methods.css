@@ -1,0 +1,469 @@
+
+/* =========================================
+   METHODS PAGE — LAYOUT
+========================================= */
+
+.methods-page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-bottom: 48px;
+}
+
+.methods-header {
+  padding: 8px 0 30px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.methods-eyebrow,
+.methods-section-number,
+.methods-info-label {
+  display: block;
+  color: var(--ink-500);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.6;
+}
+
+.methods-title {
+  margin: 13px 0 12px;
+  color: var(--ink-900);
+  font-family: var(--font-editorial);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 400;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+.methods-intro {
+  max-width: 690px;
+  margin: 0;
+  color: var(--ink-500);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   SECTION SPACING
+========================================= */
+
+.methods-section {
+  padding: 30px 0 34px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.methods-section-heading {
+  margin-bottom: 21px;
+}
+
+.methods-section-heading h2 {
+  margin: 7px 0 8px;
+  color: var(--ink-900);
+  font-family: var(--font-editorial);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.35px;
+  line-height: 1.35;
+}
+
+.methods-section-heading > p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--ink-500);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.methods-section-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   METRIC CARDS
+========================================= */
+
+.methods-metric-grid {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.methods-metric-grid.four-columns {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.methods-metric-grid.three-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.methods-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 142px;
+  padding: 21px 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.methods-metric-label {
+  color: var(--ink-500);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.methods-metric-value {
+  display: block;
+  margin-top: 15px;
+  color: var(--ink-900);
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.methods-metric-description {
+  margin: 10px 0 0;
+  color: var(--ink-500);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   INFO PANELS
+========================================= */
+
+.methods-info-panel,
+.methods-highlight-panel {
+  margin-top: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.methods-info-panel strong {
+  display: block;
+  margin-top: 9px;
+  color: var(--ink-900);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.methods-highlight-panel p {
+  max-width: 850px;
+  margin: 10px 0 0;
+  color: var(--ink-700);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.methods-footnote {
+  margin: 15px 0 0;
+  color: var(--ink-500);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.methods-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.methods-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.methods-table th {
+  padding: 15px 17px;
+  background: var(--sunken);
+  color: var(--ink-500);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.methods-table td {
+  padding: 16px 17px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-700);
+  font-size: 11px;
+  line-height: 1.65;
+  vertical-align: middle;
+}
+
+.methods-table td:first-child {
+  color: var(--ink-900);
+  font-weight: 500;
+}
+
+.methods-table tbody tr:hover {
+  background: var(--sunken);
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+.methods-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.methods-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+}
+
+.methods-status.is-ready {
+  color: #477c70;
+}
+
+.methods-status.is-ready .methods-status-dot {
+  background: #477c70;
+}
+
+.methods-status.is-missing {
+  color: #b77950;
+}
+
+.methods-status.is-missing .methods-status-dot {
+  background: #b77950;
+}
+
+/* =========================================
+   ANALYTICAL PIPELINE
+========================================= */
+
+.methods-pipeline {
+  border-top: 1px solid var(--rule);
+}
+
+.methods-pipeline-step {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 17px;
+  padding: 21px 10px;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+
+.methods-step-number {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-700);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.methods-step-content {
+  min-width: 0;
+}
+
+.methods-step-content h3 {
+  margin: 2px 0 7px;
+  color: var(--ink-900);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.methods-step-content p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--ink-500);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   CAPABILITIES
+========================================= */
+
+.methods-capability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.methods-capability-card {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.methods-capability-card h3 {
+  margin: 10px 0 16px;
+  color: var(--ink-900);
+  font-family: var(--font-editorial);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.methods-capability-card ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-700);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.methods-capability-card li {
+  padding-left: 3px;
+}
+
+/* =========================================
+   SYSTEM STATUS
+========================================= */
+
+.methods-system-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 22px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.methods-system-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.methods-system-card strong {
+  color: var(--ink-900);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   MESSAGES AND FOOTER
+========================================= */
+
+.methods-message,
+.methods-error {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-700);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.methods-error {
+  border-color: var(--above);
+}
+
+.methods-error strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ink-900);
+}
+
+.methods-error p {
+  margin: 0;
+  color: var(--ink-500);
+}
+
+.methods-footer {
+  padding: 22px 0 5px;
+  color: var(--ink-500);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1000px) {
+  .methods-metric-grid.four-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .methods-section {
+    padding: 25px 0 28px;
+  }
+
+  .methods-section-heading h2 {
+    font-size: 21px;
+  }
+
+  .methods-capability-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .methods-system-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .methods-header {
+    padding-bottom: 23px;
+  }
+
+  .methods-metric-grid.four-columns,
+  .methods-metric-grid.three-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .methods-metric {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .methods-metric-value {
+    margin-top: 10px;
+    font-size: 25px;
+  }
+
+  .methods-pipeline-step {
+    grid-template-columns: 35px minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px 2px;
+  }
+
+  .methods-capability-card {
+    padding: 19px;
+  }
+}

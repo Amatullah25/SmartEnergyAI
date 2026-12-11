@@ -1,0 +1,163 @@
+
+/* =========================================
+   SMARTENERGYAI — EVIDENCE LEDGER
+   Core design tokens
+========================================= */
+
+:root {
+  /* Surfaces */
+  --canvas: #F5F3EE;
+  --surface: #FCFBF8;
+  --sunken: #ECE9E2;
+
+  /* Borders */
+  --rule: #D9D5CB;
+  --rule-strong: #B9B4A7;
+
+  /* Typography */
+  --ink-900: #1B1F23;
+  --ink-700: #3A4047;
+  --ink-500: #5E646B;
+
+  /* Data visualization */
+  --actual: #1B1F23;
+  --expected: #5B7488;
+  --expected-band: rgba(91, 116, 136, 0.15);
+
+  /* Signals */
+  --above: #B63C22;
+  --below: #3E7C8C;
+  --amber: #B7791F;
+  --focus: #1F4E79;
+
+  /* Data quality */
+  --quality-warning: #B7791F;
+  --quality-gap: #D9D5CB;
+
+  /* Fonts */
+  --font-ui: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-editorial: "Source Serif 4", Georgia, serif;
+
+  /* Type scale */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lead: 16px;
+  --text-title: 20px;
+  --text-display: 28px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Layout */
+  --sidebar-width: 224px;
+  --content-max: 1600px;
+  --page-gutter: 32px;
+
+  /* Geometry */
+  --radius-none: 0;
+  --radius-input: 2px;
+  --border-width: 1px;
+
+  /* Motion */
+  --transition-fast: 120ms ease;
+}
+
+/* Global foundation */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink-900);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: 1.45;
+  font-feature-settings: "tnum";
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--focus);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background: rgba(91, 116, 136, 0.2);
+}
+
+/* Typography utilities */
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-muted {
+  color: var(--ink-500);
+}
+
+.section-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+/* Accessibility */
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-gutter: 16px;
+  }
+}
