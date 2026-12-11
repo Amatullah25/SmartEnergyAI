@@ -2,8 +2,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8000",
-  timeout: 30000,
+  baseURL: "https://smartenergyai-lzo9.onrender.com",
+  timeout: 120000,
 });
 
 export const getOverview = async () =>
@@ -27,7 +27,7 @@ export const getBuildingHistory = async (buildingId, params = {}) =>
   ).data;
 
 export const getAnomalyDetails = async (eventId) =>
-  (await api.get(`/api/anomalies/${eventId}`)).data;
+  (await api.get(`/api/anomalies/${encodeURIComponent(eventId)}`)).data;
 
 export const getHealth = async () =>
   (await api.get("/api/health")).data;
