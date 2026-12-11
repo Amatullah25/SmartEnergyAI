@@ -1,110 +1,64 @@
-# SmartEnergyAI
-### AI-Powered Building Energy Intelligence & Optimization
+# SmartEnergyAI ⚡
 
-SmartEnergyAI is an intelligent building energy analysis and decision-support platform designed to help identify unusual electricity consumption patterns, understand energy trends, investigate anomalies, and explore potential energy-saving opportunities.
+### Intelligent Building Energy Monitoring, Anomaly Detection & Optimization
 
-The project uses historical building energy data, machine learning predictions, anomaly detection, and weather analysis to turn raw consumption records into actionable insights.
+SmartEnergyAI is a data-driven energy intelligence platform designed to analyze building electricity consumption, identify unusual energy usage patterns, estimate expected energy demand, and explore potential energy-saving opportunities.
 
-## Key Features
+The platform combines machine learning, data analysis, and an interactive dashboard to help investigate energy consumption across buildings.
 
-### 1. Energy Overview
-- Portfolio-level energy consumption monitoring.
-- Historical consumption trends.
-- Expected versus actual energy consumption.
-- Building-level performance summaries.
+## 📸 Project Screenshots
 
-### 2. Building Analysis
-- Individual building energy analysis.
-- Actual and expected consumption comparison.
-- Historical consumption patterns.
-- Identification of unusual consumption periods.
+### Energy Overview
+![Dashboard](screenshots/dashboard.png)
 
-### 3. Anomaly Investigation
-- Automated detection of unusual energy consumption.
-- Anomaly event summaries.
-- Building-level investigation.
-- Historical event analysis.
+### Building Analysis
+![Building Analysis](screenshots/building-analysis.png)
 
-### 4. Building Comparison
-- Compare energy consumption across buildings.
-- Identify differences in consumption patterns.
-- Explore building-level performance.
+### Weather Analysis
+![Weather Analysis](screenshots/weather-analysis.png)
 
-### 5. Weather Analysis
-- Analyze relationships between energy consumption and weather variables.
-- Explore temperature, dew point, cloud coverage, precipitation, wind speed, and atmospheric pressure.
-- Visualize monthly trends and correlations.
+### Optimization Simulator
+![Optimization Simulator](screenshots/optimization-simulator.png)
 
-### 6. Optimization Simulator
-- Explore hypothetical energy reduction scenarios.
-- Compare conservative, moderate, and aggressive reduction assumptions.
-- Estimate potential reductions in excess consumption.
+### Savings Verification
+![Savings Verification](screenshots/savings-verification.png)
 
-### 7. Savings Verification
-- Compare historical consumption before and after a selected intervention date.
-- Examine changes in consumption patterns.
-- Evaluate whether observed consumption improved.
+## ✨ Key Features
 
-### 8. Methods & Assumptions
-- Model methodology and evaluation.
-- Dataset documentation.
-- Data quality considerations.
-- Modeling assumptions and limitations.
+- **Energy Monitoring:** Explore electricity consumption and historical trends.
+- **Expected Load Prediction:** Estimate expected building energy consumption using trained machine learning models.
+- **Anomaly Detection:** Identify unusual consumption patterns and investigate detected events.
+- **Building Analysis:** Examine individual building consumption and performance.
+- **Weather Analysis:** Explore relationships between weather conditions and electricity usage.
+- **Building Comparison:** Compare consumption patterns across buildings.
+- **Optimization Simulator:** Explore hypothetical energy-saving scenarios.
+- **Savings Verification:** Compare actual consumption against expected baselines after a selected intervention date.
+- **Methods & Data:** Review the analytical methodology, dataset, and model assumptions.
 
-## Technology Stack
+## 🛠️ Technology Stack
 
 **Frontend**
 - React
 - Vite
 - JavaScript
 - CSS
-- Recharts / custom SVG visualizations
+- Recharts / SVG visualizations
 
 **Backend**
 - Python
 - FastAPI
-- REST API
-
-**Machine Learning & Data Analysis**
 - Pandas
 - NumPy
+
+**Machine Learning & Analysis**
 - Scikit-learn
-- Machine learning-based energy prediction
+- Joblib
 - Statistical analysis
+- Time-series analysis
 - Anomaly detection
+- Predictive modeling
 
-## Dataset
-
-This project uses the **Building Data Genome 2** dataset.
-
-The analysis focuses on education buildings in the Rat building group and historical electricity consumption records from 2016–2017.
-
-The dataset is used to investigate building-level energy patterns and develop predictive and analytical workflows.
-
-## System Architecture
-
-```text
-                 SMARTENERGYAI
-                       |
-          +------------+------------+
-          |                         |
-      React Frontend           FastAPI Backend
-          |                         |
-          |                    REST Endpoints
-          |                         |
-          |               +---------+---------+
-          |               |         |         |
-          |           Prediction  Anomaly  Weather
-          |               |      Detection Analysis
-          |               |
-          +---------------+
-                  |
-           Interactive Dashboard
-                  |
-       Analysis & Optimization Tools
-```
-
-## Project Structure
+## 🏗️ Project Architecture
 
 ```text
 SmartEnergyAI/
@@ -114,33 +68,70 @@ SmartEnergyAI/
 │   └── weather.py
 │
 ├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── services/
-│   ├── package.json
-│   └── index.html
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       └── services/
 │
 ├── ml/
-│   └── Machine learning scripts and models
+│   ├── models/
+│   ├── train_expected_load_model.py
+│   ├── detect_consumption_anomalies.py
+│   ├── detect_energy_anomalies.py
+│   └── other analysis scripts
 │
 ├── reports/
-│   ├── expected_energy_predictions.csv
-│   ├── detected_anomaly_events.csv
-│   ├── building_anomaly_summary.csv
-│   └── weather_energy_merged.csv
 │
-└── README.md
+├── screenshots/
+│
+├── README.md
+└── .gitignore
 ```
 
-## Running the Project
+## 📊 Dataset
 
-### 1. Start the Backend
+This project uses the **Building Data Genome 2** dataset.
+
+- Building-level electricity consumption data.
+- Historical observations from 2016–2017.
+- Focus on educational buildings in the Rat dataset cohort.
+- Weather and building metadata used for analytical exploration.
+
+The project works with historical data rather than live building sensor feeds.
+
+## 🚀 Running the Project Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Amatullah25/SmartEnergyAI.git
+cd SmartEnergyAI
+```
+
+### 2. Set up the Python environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install the backend dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Start the backend
 
 From the project root:
 
-```powershell
-.\.venv\Scripts\Activate.ps1
+```bash
 uvicorn backend.main:app --reload
 ```
 
@@ -152,44 +143,40 @@ API documentation:
 
 `http://127.0.0.1:8000/docs`
 
-### 2. Start the Frontend
+### 4. Start the frontend
 
 Open another terminal:
 
-```powershell
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Frontend:
+Open the Vite URL displayed in your terminal, usually:
 
 `http://localhost:5173`
 
-## Model Evaluation
+## 📈 Analytical Approach
 
-The expected energy prediction model was trained using historical 2016 data and evaluated on 2017 data.
+The platform combines historical consumption analysis, expected-load modeling, anomaly identification, and scenario-based savings exploration.
 
-| Metric | Result |
-|---|---:|
-| MAE | 36.09 |
-| RMSE | 90.21 |
-| R² | 0.612 |
+Savings scenarios are simulations and should not be interpreted as independently verified real-world energy savings.
 
-These metrics represent the model's evaluation results on the historical test dataset.
+## ⚠️ Limitations
 
-## Important Limitations
+- Analysis is based on historical building data.
+- Weather analysis uses historical weather information, not live forecasts.
+- Predictions depend on the available dataset and trained models.
+- Simulated savings represent hypothetical scenarios.
+- Results should be interpreted in the context of the dataset and model assumptions.
 
-- The project analyzes historical building-level data, not live sensor readings.
-- Anomaly detection identifies unusual patterns; it does not independently confirm equipment faults.
-- Weather correlations do not establish causation.
-- Savings simulator outputs are hypothetical scenarios, not measured energy savings.
-- Before-and-after verification does not independently establish that an intervention caused a consumption change.
+## 👩‍💻 Author
 
-## Project Objective
+**Amatullah**
 
-The goal of SmartEnergyAI is to demonstrate how machine learning, data analysis, and interactive visualization can support smarter building energy monitoring and optimization.
+GitHub: [@Amatullah25](https://github.com/Amatullah25)
 
 ---
 
-**SmartEnergyAI — Turning building energy data into meaningful intelligence.**
+*SmartEnergyAI — Turning building energy data into actionable insights.*
